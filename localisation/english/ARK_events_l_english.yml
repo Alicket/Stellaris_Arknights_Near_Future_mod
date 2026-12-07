@@ -1,7 +1,7 @@
 ﻿l_english:
 
 ark_game_start.100.title: "Talos-II Has Gone Dark!"
-ark_game_start.100.desc: "I apologize for interrupting your start, but this popup appears because the Talos-II system may not have been generated correctly.\n§cIf there really is a planet called Talos-II on the right side of your interface and its system generated normally, please ignore this event and continue playing.§!\nChoosing the \"Cradle of Suffering\" origin will randomly select a system more than 10 jumps from Terra and more than 200 units away, and generate the system containing Talos-II around it; the generation guarantees that no owned system exists within three jumps of Talos-II's system. If it did not generate properly, it is probably because the galaxy is too crowded and the system could not find a suitable position - please consider starting a new game."
+ark_game_start.100.desc: "I apologize for interrupting your start, but this popup appears because the Talos-II system may not have been generated correctly.\n§cIf there really is a planet called Talos-II on the right side of your interface and its system generated normally, please ignore this event and continue playing.§!\nChoosing the \"Tragedy Birth\" origin will randomly select a system more than 10 jumps from Terra and more than 200 units away, and generate the system containing Talos-II around it; the generation guarantees that no owned system exists within three jumps of Talos-II's system. If it did not generate properly, it is probably because the galaxy is too crowded and the system could not find a suitable position - please consider starting a new game."
 ark_game_start.100.a: "Oh no"
 
 

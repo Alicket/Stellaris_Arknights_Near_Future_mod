@@ -8,6 +8,14 @@ parts_network = {	# 零件网络
 	ships_upkeep_mult = -0.05	# 舰船维护费
 	icon = "gfx/interface/icons/modifiers/ark_snacks_parts_network.dds"
 }
+ark_civic_modifier1 = {
+	country_government_civic_points_add = 1
+	icon = "gfx/interface/icons/modifiers/ark_snacks_parts_network.dds"
+}
+ark_civic_modifier2 = {
+	country_government_civic_points_add = 2
+	icon = "gfx/interface/icons/modifiers/ark_snacks_parts_network.dds"
+}
 
 # 明日方舟星球buff #
 

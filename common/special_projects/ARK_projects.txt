@@ -282,8 +282,10 @@ special_project = {
 	}
 
 	on_success = {
-		country_event = {
-			id = ark_gateway.32
+		event_target:ark_country = {
+			country_event = {
+				id = ark_gateway.32
+			}			
 		}
 	}
 }
@@ -294,6 +296,7 @@ special_project = {
 	location = yes
 	days_to_research = 1800
 	tech_department = engineering_technology
+	event_scope = ship_event
 
 	requirements = {
 		leader = scientist

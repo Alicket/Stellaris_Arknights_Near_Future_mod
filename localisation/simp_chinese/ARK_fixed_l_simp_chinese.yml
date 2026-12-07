@@ -156,7 +156,10 @@ snacks_network:0 "零食网络"
 snacks_network_desc:0 "坚雷组织了一个遍布全舰队的庞大零食网络，力求给大家供应最美味，最廉价的零食。"
 parts_network:0 "零件网络"
 parts_network_desc:0 "坚雷组织了一个遍布全舰队的庞大零件网络，力求给大家供应最物美价廉的零件。"
-
+ark_civic_modifier1:0 "联合峰会/商业联合"
+ark_civic_modifier1_desc:0 "该国民理念为您添加了§Y1§!个国民理念槽位"
+ark_civic_modifier2:0 "$ark_civic_modifier1$"
+ark_civic_modifier2_desc:0 "该国民理念为您添加了§Y2§!个国民理念槽位"
 
 ## 星球特性 ##
 catastrophe:0 "天灾"
@@ -215,7 +218,12 @@ biochemical_protection:0 "生化防护"
 biochemical_protection_desc:0 "这颗星球目前正在进行生化防护."
  Terra_9_modifier:0 "源石农场"
  Terra_9_modifier_desc:0 "前文明的一处废弃源石矿场。根据轨道扫描结果来看，地面上的原石矿脉根系走势和开采设施废墟排布十分规整，合理推测这是前文明用来“种植”源石的星球，但由于不知道多久的维护缺失，这颗星球已经完全变成了一团乱麻。"
- 
+ d_initial_originium:0 "最初的源石"
+ d_initial_originium_desc:0 "泰拉的三颗“最初的源石”之一，被带到这颗星球，作为第一块源石母岩来进行大规模的源石培育。"
+ zone_ark_originiums_mining:0 "源石矿脉"
+ zone_ark_originiums_mining_desc:0 "经历源石危机后，活跃的源石矿脉重新遍布在泰拉表面，燃烧着无穷无尽的信息，流淌着金色的泰拉工业之血。"
+ zone_ark_originiums_growing:0 "新生原石矿脉"
+ zone_ark_originiums_growing_desc:0 "从泰拉移植而来的一颗“最初的源石”正在这片陌生的大地上慢慢生长。这也给了科学家绝佳的机会来研究源石与其他异星物质的相互作用。"
  
  ## 星球决议 ##
 decision_biochemical_protection:0 "生化防护"

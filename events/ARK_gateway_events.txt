@@ -5,7 +5,7 @@
 
 ###注意：允许建造巨构的星系必须所有临近星系都由我方控制，且临近星系没有正在建设的路网中枢
 namespace = ark_gateway
-# 路网运输舰启程
+# 路网运输舰启程，从考古地点前往泰拉
 country_event = {
     id = ark_gateway.1
     hide_window = yes
@@ -60,47 +60,47 @@ country_event = {
             destroy_ambient_object = this
         }
         last_created_fleet = {
-            if = {
-                limit = {
-                    event_target:ark_country = {has_country_flag = ark_gateway_arrive_no_hyperlane} #用于判断是否进行过常规宇宙航行
-                }
-                set_fleet_flag = ark_gateway_main_fleet_through_space #不通过超空间，通过常规宇宙航行向深空某处
-                event_target:ark_gateway_archaeology_system = { #在很远处生成一个AO
-                    create_ambient_object = {
-                        type = "ark_ambient_null"
-                        location = this.star
-                    }
-                    last_created_ambient_object = {
-                        set_location = {
-                            target = prev
-                            distance = 600
-                            angle = random
-                        }
-                        save_event_target_as = ark_gateway_through_space_target
-                    }
-                }
-                auto_move_to_planet = {
-                    target = event_target:ark_gateway_through_space_target
-                    clear_auto_move_on_arrival = no
-                }
-                set_variable = {
-                    which = var_ark_gateway_voyage_ship_accelerate_timer
-                    value = 0
-                }
-                fleet_event = { id = ark_gateway.3231 }
+            auto_move_to_planet = {
+                target = event_target:ARK_TYRA_HOME_SYSTEM.star
+                clear_auto_move_on_arrival = no
+                destroy_on_arrival = yes
             }
-            if = { #这些是不是没用
-                limit = {
-                    NOT = {
-                        event_target:ark_country = {has_country_flag = ark_gateway_arrive_no_hyperlane}
-                    }
-                }
-                auto_move_to_planet = {
-                    target = event_target:ARK_TYRA_HOME_SYSTEM.star
-                    clear_auto_move_on_arrival = no
-                    destroy_on_arrival = yes
-                }
-            }
+            #if = {
+            #    limit = {
+            #        event_target:ark_country = {has_country_flag = ark_gateway_arrive_no_hyperlane} #用于判断是否进行过常规宇宙航行
+            #    }
+            #    set_fleet_flag = ark_gateway_main_fleet_through_space #不通过超空间，通过常规宇宙航行向深空某处
+            #    event_target:ark_gateway_archaeology_system = { #在很远处生成一个AO
+            #        create_ambient_object = {
+            #            type = "ark_ambient_null"
+            #            location = this.star
+            #        }
+            #        last_created_ambient_object = {
+            #            set_location = {
+            #                target = prev
+            #                distance = 600
+            #                angle = random
+            #            }
+            #            save_event_target_as = ark_gateway_through_space_target
+            #        }
+            #    }
+            #    auto_move_to_planet = {
+            #        target = event_target:ark_gateway_through_space_target
+            #        clear_auto_move_on_arrival = no
+            #    }
+            #    set_variable = {
+            #        which = var_ark_gateway_voyage_ship_accelerate_timer
+            #        value = 0
+            #    }
+            #    fleet_event = { id = ark_gateway.3231 }
+            #}
+            #if = { #这些是不是没用
+            #    limit = {
+            #        NOT = {
+            #            event_target:ark_country = {has_country_flag = ark_gateway_arrive_no_hyperlane}
+            #        }
+            #    }
+            #}
         }
     }
 }
@@ -108,6 +108,7 @@ country_event = {
 # From = fleet
 # FromFrom = planet (if any)
 #on_fleet_auto_move_arrival  或  手动激活 has_country_flag = ark_gateway_manually_triggered
+#激活这个事件来发射探测器（这是通用事件，第几次建设路网都可以）
 country_event = {
     id = ark_gateway.11
     hide_window = yes
@@ -229,8 +230,10 @@ country_event = {
         from = {
             has_fleet_flag = ark_gateway_sub_fleet
         }
-        from.solar_system = { NOT = { has_star_flag = ark_gateway_sub_system } }
-        from.solar_system = { NOT = { has_star_flag = ark_gateway_constructing } }
+        from.solar_system = {
+            NOT = { has_star_flag = ark_gateway_sub_system }
+            NOT = { has_star_flag = ark_gateway_constructing }
+        }
     }
     immediate = {
         log = "ARK 探针已到达临近星系"
@@ -311,7 +314,7 @@ fleet_event = {
                 set_country_flag = ark_gateway_communicate_3
             }
         }
-        from = {
+        from = { #System
             change_variable = {
                 which = var_ark_neighbor_systems
                 value = -1
@@ -434,9 +437,11 @@ ship_event = {
                 min = @tier3researchmin
                 max = @tier3researchmax
             }
+            set_country_flag = ark_gateway_reay_to_excavate
         }
     }
 }
+########################################################################################################################
 # on_tech_increased
 # This = Country
 country_event = {
@@ -446,6 +451,7 @@ country_event = {
     desc =  ark_gateway.3.desc
     picture = GFX_evt_hyper_relay
     trigger = {
+        has_country_flag = ark_gateway_reay_to_excavate
         NOT = { has_country_flag = ark_gateway_tech_triggered }
         has_origin = origin_ark_tragedy_birth
         has_technology = tech_hyper_relays
@@ -631,13 +637,14 @@ country_event = {
             }
         }
     }
-    option = {
-        name = ark_gateway.32.b
-        custom_tooltip = ark_gateway.32.b.tooltip
-        hidden_effect = {
-            country_event = { id = ark_gateway.322 }
-        }
-    }
+    #慢慢飞的选项，但貌似做不到，auto move的目标必须是星球。
+    #option = {
+    #    name = ark_gateway.32.b
+    #    custom_tooltip = ark_gateway.32.b.tooltip
+    #    hidden_effect = {
+    #        country_event = { id = ark_gateway.322 }
+    #    }
+    #}
 }
 #加装超空间引擎后
 ship_event = {
@@ -662,97 +669,97 @@ ship_event = {
     }
 }
 #慢慢飞
-country_event = {
-    id = ark_gateway.322
-    title = ark_gateway.322.title
-    desc =  ark_gateway.322.desc
-    picture = GFX_evt_ship_in_orbit
-    show_sound = relic_activation_intact_zro_soulstone
-    location = event_target:ark_gateway_archaeology_location
-    is_triggered_only = yes
-    immediate = {}
-    option = {
-        name = ark_gateway.322.a
-        custom_tooltip = ark_gateway.322.a.tooltip
-        hidden_effect = {
-            set_country_flag = ark_gateway_arrive_no_hyperlane
-            event_target:ark_country = {
-                country_event = {
-                    id = ark_gateway.1
-                }
-                establish_communications_no_message = root.owner
-            }
-        }
-    }
-}
-#递归 加速
-fleet_event = {
-    id = ark_gateway.3231
-    hide_window = yes
-    is_triggered_only = yes
-    trigger = {
-        exists = fleet
-        check_variable = {
-            which = var_ark_gateway_voyage_ship_accelerate_timer
-            value <= 20
-        }
-    }
-    immediate = {
-        change_variable = {
-            which = var_ark_gateway_voyage_ship_accelerate_timer
-            value = 1
-        }
-        remove_modifier = ark_gateway_voyage_ship_accelerate_modifier
-        add_modifier = {
-            modifier = ark_gateway_voyage_ship_accelerate_modifier
-            mult = var_ark_gateway_voyage_ship_accelerate_timer
-        }
-        fleet_event = { 
-            id = ark_gateway.3231
-            days = 2
-        }
-        if = {
-            limit = { 
-                check_variable = { 
-                    which = var_ark_gateway_voyage_ship_accelerate_timer
-                    value = 10
-                }
-            }
-            event_target:ark_country = {
-                country_event = { id = ark_gateway.3232 }
-            }
-        }
-    }
-}
-country_event = {
-    id = ark_gateway.3232
-    title = ark_gateway.3232.title
-    desc =  ark_gateway.3232.desc
-    picture = GFX_evt_ship_in_orbit
-    show_sound = relic_activation_intact_zro_soulstone
-    location = event_target:ark_gateway_archaeology_location
-    is_triggered_only = yes
-    immediate = {}
-    option = {
-        name = ark_gateway.3232.a
-        custom_tooltip = ark_gateway.3232.a.tooltip
-    }
-}
+#country_event = {
+#    id = ark_gateway.322
+#    title = ark_gateway.322.title
+#    desc =  ark_gateway.322.desc
+#    picture = GFX_evt_ship_in_orbit
+#    show_sound = relic_activation_intact_zro_soulstone
+#    location = event_target:ark_gateway_archaeology_location
+#    is_triggered_only = yes
+#    immediate = {}
+#    option = {
+#        name = ark_gateway.322.a
+#        custom_tooltip = ark_gateway.322.a.tooltip
+#        hidden_effect = {
+#            set_country_flag = ark_gateway_arrive_no_hyperlane
+#            event_target:ark_country = {
+#                country_event = {
+#                    id = ark_gateway.1
+#                }
+#                establish_communications_no_message = root.owner
+#            }
+#        }
+#    }
+#}
+#加速
+#fleet_event = {
+#    id = ark_gateway.3231
+#    hide_window = yes
+#    is_triggered_only = yes
+#    trigger = {
+#        exists = fleet
+#        check_variable = {
+#            which = var_ark_gateway_voyage_ship_accelerate_timer
+#            value <= 20
+#        }
+#    }
+#    immediate = {
+#        change_variable = {
+#            which = var_ark_gateway_voyage_ship_accelerate_timer
+#            value = 1
+#        }
+#        remove_modifier = ark_gateway_voyage_ship_accelerate_modifier
+#        add_modifier = {
+#            modifier = ark_gateway_voyage_ship_accelerate_modifier
+#            mult = var_ark_gateway_voyage_ship_accelerate_timer
+#        }
+#        fleet_event = {
+#            id = ark_gateway.3231
+#            days = 2
+#        }
+#        if = {
+#            limit = {
+#                check_variable = {
+#                    which = var_ark_gateway_voyage_ship_accelerate_timer
+#                    value = 10
+#                }
+#            }
+#            event_target:ark_country = {
+#                country_event = { id = ark_gateway.3232 }
+#            }
+#        }
+#    }
+#}
+#country_event = {
+#    id = ark_gateway.3232
+#    title = ark_gateway.3232.title
+#    desc =  ark_gateway.3232.desc
+#    picture = GFX_evt_ship_in_orbit
+#    show_sound = relic_activation_intact_zro_soulstone
+#    location = event_target:ark_gateway_archaeology_location
+#    is_triggered_only = yes
+#    immediate = {}
+#    option = {
+#        name = ark_gateway.3232.a
+#        custom_tooltip = ark_gateway.3232.a.tooltip
+#    }
+#}
 #应该hide wimdow然后给ark_country刷一个country event
-fleet_event = {
-    id = ark_gateway.3233
-    title = ark_gateway.3232.title
-    desc =  ark_gateway.3232.desc
-    picture = GFX_evt_ship_in_orbit
-    show_sound = relic_activation_intact_zro_soulstone
-    location = event_target:ark_gateway_archaeology_location
-    is_triggered_only = yes
-    immediate = {}
-    option = {
-        name = ark_gateway.3232.a
-        custom_tooltip = ark_gateway.3232.a.tooltip
-    }
-}
+#fleet_event = {
+#    id = ark_gateway.3233
+#    title = ark_gateway.3232.title
+#    desc =  ark_gateway.3232.desc
+#    picture = GFX_evt_ship_in_orbit
+#    show_sound = relic_activation_intact_zro_soulstone
+#    location = event_target:ark_gateway_archaeology_location
+#    is_triggered_only = yes
+#    immediate = {}
+#    option = {
+#        name = ark_gateway.3232.a
+#        custom_tooltip = ark_gateway.3232.a.tooltip
+#    }
+#}
 
 
 

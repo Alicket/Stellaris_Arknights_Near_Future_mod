@@ -110,10 +110,18 @@ country_event = { #选择苦难摇篮起源
 			add_district = district_city
 			add_district = district_mining
 			add_district = district_generator
-			add_district = district_mining
+			add_deposit = d_initial_originium
+			add_zone = {
+				district = district_mining
+				zone = zone_ark_originiums_growing
+			}
+			add_building = {
+				zone = zone_ark_originiums_growing
+				building = building_originiums_growing_plant_1
+			}
 			create_pop_group = {
 				species = root
-				size = 800
+				size = 1000
 			}
 			set_planet_entity = {
 				entity = ark_desert_planet_Talos_II
@@ -151,6 +159,10 @@ country_event = { #选择苦难摇篮起源
 					AMOUNT = 300
 				}
 			}
+			create_pop_group = {
+				species = root
+				size = 200
+			}
 			clear_deposits = yes
 			assign_leader = event_target:ark_start_official
 			generate_terra_deposits_and_blockers = yes	# 初始地块
@@ -160,6 +172,19 @@ country_event = { #选择苦难摇篮起源
 			add_building = building_ark_energy_well1
 			add_deposit = d_ark_aegir_generator
 			remove_building = building_fortress
+			add_deposit = d_originiums_mine		# 源石开采区
+			add_zone = {
+				district = district_mining
+				zone = zone_ark_originiums_mining
+			}
+			add_building = {
+				zone = zone_ark_originiums_mining
+				building = building_originiums_mining_plant_1
+			}
+			add_building = {
+				zone = zone_industrial
+				building = building_factory_1
+			}
 		}
 		every_owned_leader = {
 			random_list ={
@@ -169,32 +194,7 @@ country_event = { #选择苦难摇篮起源
 				5 = {add_experience = 800}
 			}
 		}
-		ruler = {
-			add_trait = {
-				trait = leader_trait_meet_at_the_end
-				show_message = no
-			}
-			if = {
-				limit = { has_trait = leader_trait_legendary_great_teacher }
-				remove_trait = leader_trait_legendary_great_teacher
-				add_trait = {
-					trait = leader_trait_legendary_great_teacher_2
-					show_message = no
-				}
-			}
-			if = {
-				limit = { NOT = { has_trait = leader_trait_legendary_great_teacher } }
-				add_trait = {
-					trait = leader_trait_legendary_great_teacher
-					show_message = no
-				}
-			}
-			#add_trait_no_notify = leader_trait_meet_at_the_end
-			#add_trait_no_notify = leader_trait_legendary_great_teacher
-			set_leader_flag = leader_death_events_blocked
-			set_leader_flag = immune_to_negative_traits
-			save_global_event_target_as = ark_ruler_doctor
-		}
+
 		add_modifier = { modifier = "terra_council" days = 120 }			# 联合会议准备中
 		add_modifier = { modifier = "ark_eternal_doctor"}
 		country_event = { id = ark_rhodes_island.1 }				# 创建罗德岛
@@ -208,9 +208,8 @@ country_event = { #选择苦难摇篮起源
 			days = 7200
 			random = 720
 		}
-		country_event = { #重置泰拉和塔卫二模型
+		country_event = { #重置泰拉和塔卫二模型，覆盖博士肖像
 			id = ark_game_start.10
-			days = 2
 		}
 		country_event = { #联合理事会
 			id = ark_rhodes_island.31
@@ -233,6 +232,32 @@ country_event = { #选择苦难摇篮起源
 			 set_planet_entity = {
 				 entity = "ark_desert_planet_Talos_II"
 			 }
+		 }
+		 ruler = {
+			 add_trait = {
+				 trait = leader_trait_meet_at_the_end
+				 show_message = no
+			 }
+			 if = {
+				 limit = { has_trait = leader_trait_legendary_great_teacher }
+				 remove_trait = leader_trait_legendary_great_teacher
+				 add_trait = {
+					 trait = leader_trait_legendary_great_teacher_2
+					 show_message = no
+				 }
+			 }
+			 if = {
+				 limit = { NOT = { has_trait = leader_trait_legendary_great_teacher } }
+				 add_trait = {
+					 trait = leader_trait_legendary_great_teacher
+					 show_message = no
+				 }
+			 }
+			 #add_trait_no_notify = leader_trait_meet_at_the_end
+			 #add_trait_no_notify = leader_trait_legendary_great_teacher
+			 set_leader_flag = leader_death_events_blocked
+			 set_leader_flag = immune_to_negative_traits
+			 save_global_event_target_as = ark_ruler_doctor
 		 }
 	 }
  }
@@ -367,7 +392,7 @@ country_event = {
 	 immediate = {
 		 log = "ARK 添加源石病潜势效果"
 		 capital_scope = {
-			add_deposit = d_originiums_mine		# 源石开采区
+
 			add_modifier = { modifier = nomadic_city days = -1 }		# 移动城邦
 			add_modifier = { modifier = catastrophe days = -1 }			#天灾
 			 save_event_target_as = ark_originium_mine_target

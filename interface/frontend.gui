@@ -131,14 +131,15 @@ guiTypes = {
 
 		iconType = {
 			name = "game_logo"
-			
-##########################################################
+
+
+
+################################################################################################
 			position = { x = 0 y = -50 } # Makes the logo appear to have the same top and left margin as other elements
-
-
-
-################################################################################
 			quadTextureSprite = "GFX_ark_frontend_ste_logo"
+################################################################################################
+
+
 
 			Orientation = "UPPER_LEFT"
 		}
@@ -170,9 +171,15 @@ guiTypes = {
 
 			containerWindowType = {
 				name = "buttons"
-###########################################
+
+
+
+################################################################################################
 				position = { x = 50 y = 0 }
 				# The height here is the Y position of the last button on small resolutions + the height of the last button.
+################################################################################################
+
+
 				size = { width = @button_large_width height = 400 }
 				origo = CENTER_LEFT
 				orientation = CENTER_LEFT
@@ -202,9 +209,14 @@ guiTypes = {
 						id = "start"
 						name = "button"
 
-##############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_single"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -228,10 +240,7 @@ guiTypes = {
 
 				containerWindowType = {
 					name = "load_game_container"
-
-###############################################
 					position = { x = 0 y = 50 }
-
 					size = { width = @button_large_width height = @button_large_height }
 
 					if_scaled_resolution = {
@@ -244,9 +253,14 @@ guiTypes = {
 						id = "load"
 						name = "button"
 
-############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_load"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -282,9 +296,14 @@ guiTypes = {
 						id = "multiplayer"
 						name = "button"
 
-#############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_multi"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -320,9 +339,14 @@ guiTypes = {
 						id = "coop"
 						name = "button"
 
-############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_coop"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -345,7 +369,7 @@ guiTypes = {
 				}
 
 				containerWindowType = {
-					name = "additional_content_container"
+					name = "scenarios_container"
 					position = { x = 0 y = 200 }
 					size = { width = @button_large_width height = @button_large_height }
 
@@ -356,12 +380,54 @@ guiTypes = {
 					}
 
 					buttonType = {
+						id = "scenarios"
+						name = "button"
+						spriteType = "GFX_main_menu_button"
+						position = { x = 0 y = 0 }
+						size = { x = @button_large_width y = @button_large_height }
+						oversound = mouse_over
+						clicksound = confirm_click
+						pdx_tooltip = NAME_Beta
+					}
+
+					instantTextBoxType = {
+						name = "text"
+						font = "jura"
+						text = "FRONT_SCENARIOS"
+						position = { x = 0 y = -5 }
+						maxWidth = @button_large_width
+						maxHeight = @button_large_height
+						fixedSize = yes
+						format = left
+						vertical_alignment = center
+						alwaysTransparent = yes
+					}
+				}
+
+
+				containerWindowType = {
+					name = "additional_content_container"
+					position = { x = 0 y = 250 }
+					size = { width = @button_large_width height = @button_large_height }
+
+					if_scaled_resolution = {
+						min_height = 900
+
+						position = { x = 0 y = 375 }
+					}
+
+					buttonType = {
 						id = "additional_content"
 						name = "button"
 
-##################################################################
+
+
+################################################################################################
 						quadTextureSprite = "GFX_ark_frontend_add"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -384,22 +450,27 @@ guiTypes = {
 
 				containerWindowType = {
 					name = "settings_container"
-					position = { x = 0 y = 250 }
+					position = { x = 0 y = 300 }
 					size = { width = @button_large_width height = @button_large_height }
 
 					if_scaled_resolution = {
 						min_height = 900
 
-						position = { x = 0 y = 375 }
+						position = { x = 0 y = 450 }
 					}
 
 					buttonType = {
 						id = "settings"
 						name = "button"
 
-################################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_settings"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -422,22 +493,27 @@ guiTypes = {
 
 				containerWindowType = {
 					name = "credits_container"
-					position = { x = 0 y = 300 }
+					position = { x = 0 y = 350 }
 					size = { width = @button_large_width height = @button_large_height }
 
 					if_scaled_resolution = {
 						min_height = 900
 
-						position = { x = 0 y = 450 }
+						position = { x = 0 y = 525 }
 					}
 
 					buttonType = {
 						id = "credits"
 						name = "button"
 
-###############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_credits"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over
@@ -460,22 +536,27 @@ guiTypes = {
 
 				containerWindowType = {
 					name = "quit_container"
-					position = { x = 0 y = 350 }
+					position = { x = 0 y = 400 }
 					size = { width = @button_large_width height = @button_large_height }
 
 					if_scaled_resolution = {
 						min_height = 900
 
-						position = { x = 0 y = 525 }
+						position = { x = 0 y = 600 }
 					}
 
 					buttonType = {
 						id = "quit"
 						name = "button"
 
-############################################################
+
+
+################################################################################################
 						spriteType = "GFX_ark_frontend_exit"
 						position = { x = -65 y = -14 }
+################################################################################################
+
+
 
 						size = { x = @button_large_width y = @button_large_height }
 						oversound = mouse_over

@@ -287,7 +287,7 @@ d_ark_aegir_generator = {
 	resources = {
 		category = planet_deposits
 		produces = {
-			energy = 125
+			energy = 140
 		}
 	}
 	potential = { always = no }
@@ -439,3 +439,13 @@ d_originiums_3 = {
 	drop_weight = { weight = 0 }
 }
 
+# 最初的源石
+d_initial_originium = {
+	is_for_colonizable = yes
+	category = deposit_cat_rare
+	icon = d_initial_originium
+	potential = { always = no }
+	drop_weight = {
+		weight = 0
+	}
+}

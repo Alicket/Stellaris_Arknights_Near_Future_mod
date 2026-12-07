@@ -431,7 +431,6 @@ building_originiums_mining_plant_1 = {
 		urban
 	}
 	potential = {
-		owner = { is_wilderness_empire = no }
 		NOT = { has_modifier = resort_colony }	# 不是度假星球
 		has_deposit = d_originiums_mine
 	}
@@ -445,6 +444,7 @@ building_originiums_mining_plant_1 = {
 	}
 	planet_modifier = {
 		planet_miners_originiums_produces_add = 0.5
+		planet_miners_minerals_produces_add = 0.5
 	}
 	resources = {
 		category = planet_buildings
@@ -473,7 +473,6 @@ building_originiums_mining_plant_2 = {
 		urban
 	}
 	potential = {
-		owner = { is_wilderness_empire = no }
 		NOT = { has_modifier = resort_colony }	# 不是度假星球
 		has_deposit = d_originiums_mine
 	}
@@ -487,6 +486,7 @@ building_originiums_mining_plant_2 = {
 	}
 	planet_modifier = {
 		planet_miners_originiums_produces_add = 1
+		planet_miners_minerals_produces_add = 0.5
 	}
 	resources = {
 		category = planet_buildings
@@ -515,7 +515,6 @@ building_originiums_mining_plant_3 = {
 		urban
 	}
 	potential = {
-		owner = { is_wilderness_empire = no }
 		NOT = { has_modifier = resort_colony }	# 不是度假星球
 		has_deposit = d_originiums_mine
 	}
@@ -529,6 +528,7 @@ building_originiums_mining_plant_3 = {
 	}
 	planet_modifier = {
 		planet_miners_originiums_produces_add = 2
+		planet_miners_minerals_produces_add = 1
 	}
 	resources = {
 		category = planet_buildings
@@ -558,7 +558,6 @@ building_originiums_mining_plant_4 = {
 		urban
 	}
 	potential = {
-		owner = { is_wilderness_empire = no }
 		NOT = { has_modifier = resort_colony }	# 不是度假星球
 		has_deposit = d_originiums_mine
 	}
@@ -572,6 +571,7 @@ building_originiums_mining_plant_4 = {
 	}
 	planet_modifier = {
 		planet_miners_originiums_produces_add = 4
+		planet_miners_minerals_produces_add = 1
 	}
 	resources = {
 		category = planet_buildings
@@ -580,6 +580,204 @@ building_originiums_mining_plant_4 = {
 		}
 		upkeep = {
 			energy = @b4_upkeep
+		}
+	}
+	prerequisites = {
+		"tech_guyuanyanzu_rawmaterial"
+	}
+}
+
+# 源石培育基地
+building_originiums_growing_plant_1 = {
+	base_buildtime = @b1_time
+	category = resource
+	building_sets = {
+		mining
+		urban
+	}
+	planet_limit = 1
+	potential = {
+		NOT = { has_modifier = resort_colony }	# 不是度假星球
+		has_deposit = d_initial_originium
+	}
+	destroy_trigger = {
+		exists = owner
+		NOT = { has_deposit = d_initial_originium }
+	}
+	inline_script = {
+		script = jobs/miners_add
+		AMOUNT = 100
+	}
+	inline_script = {
+		script = jobs/engineers_add
+		AMOUNT = 50
+	}
+	planet_modifier = {
+		planet_miners_originiums_produces_add = 0.15
+		planet_farmers_originiums_produces_add = 0.15
+		planet_artisans_originiums_produces_add = 0.1
+		planet_metallurgists_originiums_produces_add = 0.1
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @b1_minerals
+		}
+		upkeep = {
+			energy = @b1_upkeep
+		}
+	}
+	prerequisites = {
+		"tech_originiums_mining"
+	}
+	upgrades = {
+		"building_originiums_growing_plant_2"
+	}
+}
+
+# 源石培育园区
+building_originiums_growing_plant_2 = {
+	base_buildtime = @b2_time
+	category = resource
+	can_build = no
+	building_sets = {
+		mining
+		urban
+	}
+	potential = {
+		NOT = { has_modifier = resort_colony }	# 不是度假星球
+		has_deposit = d_initial_originium
+	}
+	destroy_trigger = {
+		exists = owner
+		NOT = { has_deposit = d_initial_originium }
+	}
+	inline_script = {
+		script = jobs/miners_add
+		AMOUNT = 200
+	}
+	inline_script = {
+		script = jobs/engineers_add
+		AMOUNT = 100
+	}
+	planet_modifier = {
+		planet_miners_originiums_produces_add = 0.3
+		planet_farmers_originiums_produces_add = 0.3
+		planet_artisans_originiums_produces_add = 0.2
+		planet_metallurgists_originiums_produces_add = 0.2
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @b2_minerals
+		}
+		upkeep = {
+			energy = @b2_upkeep
+		}
+	}
+	prerequisites = {
+		"tech_yuanyan_rawmaterial"
+	}
+	upgrades = {
+		"building_originiums_growing_plant_3"
+	}
+}
+
+# 源石培育集群
+building_originiums_growing_plant_3 = {
+	base_buildtime = @b3_time
+	category = resource
+	can_build = no
+	building_sets = {
+		mining
+		urban
+	}
+	potential = {
+		NOT = { has_modifier = resort_colony }	# 不是度假星球
+		has_deposit = d_initial_originium
+	}
+	destroy_trigger = {
+		exists = owner
+		NOT = { has_deposit = d_initial_originium }
+	}
+	inline_script = {
+		script = jobs/miners_add
+		AMOUNT = 300
+	}
+	inline_script = {
+		script = jobs/engineers_add
+		AMOUNT = 150
+	}
+	planet_modifier = {
+		planet_miners_originiums_produces_add = 0.45
+		planet_farmers_originiums_produces_add = 0.45
+		planet_artisans_originiums_produces_add = 0.3
+		planet_metallurgists_originiums_produces_add = 0.3
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @b3_minerals
+			d32_steels = 100
+			multipole_nanosheets = 100
+		}
+		upkeep = {
+			energy = @b3_upkeep
+			d32_steels = 1
+			multipole_nanosheets = 1
+		}
+	}
+	prerequisites = {
+		"tech_guyuanyan_rawmaterial"
+	}
+
+	upgrades = {
+		"building_originiums_growing_plant_4"
+	}
+}
+
+# 分布式源石培育网络
+building_originiums_growing_plant_4 = {
+	base_buildtime = 720
+	category = resource
+	can_build = no
+	building_sets = {
+		mining
+		urban
+	}
+	potential = {
+		NOT = { has_modifier = resort_colony }	# 不是度假星球
+		has_deposit = d_initial_originium
+	}
+	destroy_trigger = {
+		exists = owner
+		NOT = { has_deposit = d_initial_originium }
+	}
+	inline_script = {
+		script = jobs/miners_add
+		AMOUNT = 400
+	}
+	inline_script = {
+		script = jobs/engineers_add
+		AMOUNT = 200
+	}
+	planet_modifier = {
+		planet_miners_originiums_produces_add = 0.6
+		planet_farmers_originiums_produces_add = 0.6
+		planet_artisans_originiums_produces_add = 0.4
+		planet_metallurgists_originiums_produces_add = 0.4
+	}
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 1600
+			d32_steels = 200
+			multipole_nanosheets = 200
+		}
+		upkeep = {
+			energy = @b4_upkeep
+			d32_steels = 2
+			multipole_nanosheets = 2
 		}
 	}
 	prerequisites = {
@@ -1142,7 +1340,6 @@ building_ark_energy_well3 = {
 	base_buildtime = 720
 	prerequisites = { tech_ark_arclight_14prereq }
 }
-
 building_ark_energy_well4a = {
 	can_build = no
 	building_sets = {
@@ -1235,7 +1432,6 @@ building_ark_energy_well4b = {
 
 	}
 }
-
 building_ark_energy_well5 = {
 	can_build = no
 	building_sets = {

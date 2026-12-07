@@ -200,4 +200,13 @@ spriteTypes = {
 		name = "GFX_text_ship_size_ark_collapse32"
 		texturefile = "gfx/interface/icons/text_icons/icon_text_military_size_ark_collapse32.dds"
 	}
+
+
+
+	#区划相关
+	spriteType = {
+		name = "GFX_district_specialization_ark_originiums_mining"
+		texturefile = "gfx/interface/icons/districts/district_specialization_icons/district_specialization_minerals_originiums.dds"
+	}
+
 }

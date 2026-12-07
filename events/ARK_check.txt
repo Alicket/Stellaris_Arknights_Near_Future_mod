@@ -18,20 +18,27 @@ country_event = {  #检测明日方舟mod：[Arknights]The Crusade to Stellaris 
 	}
 }
 
-#检测博士立绘并修正
-#country_event = {
-#	id = ark_check.2
-#	hide_window = yes
-#	is_triggered_only = yes
-#	trigger = {
-#		has_country_flag = portrait_auto_change_to_DOC
-#	}
-#	immediate = {
-#		event_target:ark_ruler_doctor = {
-#			change_leader_portrait = ARK_N_Doctor_N
-#		}
-#	}
-#}
+#开局询问是否更改为博士
+country_event = {
+	id = ark_check.2
+	title = ark_mod_check.2.name
+	desc =  ark_mod_check.2.desc
+	picture = GFX_ark_select_doctor_portrait
+	is_triggered_only = yes
+	trigger = {
+		has_origin = origin_ark_tragedy_birth
+	}
+	option = {
+		name = ark_mod_check.2.a
+		event_target:ark_ruler_doctor = {
+			change_leader_portrait = ARK_N_Doctor_N
+			set_name = NAME_Doctor
+		}
+	}
+	option = {
+		name = ark_mod_check.2.b
+	}
+}
 
 country_event = {  #检测科技并提示如何获取源石
 	id = ark_check.3

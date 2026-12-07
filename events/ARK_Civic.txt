@@ -25,6 +25,11 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_pharmaceutical_enterprises }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
+		}
 		custom_tooltip = pharmaceutical_enterprises
 		force_add_civic = civic_pharmaceutical_enterprises
 		hidden_effect = {
@@ -36,6 +41,11 @@ country_event = {
 		name = ark_civic.1.b	# 仓储物流集团
 		trigger = {
 			NOT = { has_civic = civic_warehousing_logistics_groups }
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
 		}
 		custom_tooltip = warehousing_logistics_groups
 		force_add_civic = civic_warehousing_logistics_groups
@@ -49,6 +59,11 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_investment_laboratories }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
+		}
 		custom_tooltip = investment_laboratories
 		force_add_civic = civic_investment_laboratories
 		hidden_effect = {
@@ -60,6 +75,11 @@ country_event = {
 		name = ark_civic.1.d	# 安全承包商
 		trigger = {
 			NOT = { has_civic = civic_security_contractors }
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
 		}
 		custom_tooltip = security_contractors
 		force_add_civic = civic_security_contractors
@@ -73,6 +93,11 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_industry_manufacturers }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
+		}
 		custom_tooltip = industry_manufacturers
 		force_add_civic = civic_industry_manufacturers
 		hidden_effect = {
@@ -84,6 +109,11 @@ country_event = {
 		name = ark_civic.1.f	# 流通商业
 		trigger = {
 			NOT = { has_civic = civic_circulation_business }
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
 		}
 		custom_tooltip = circulation_business
 		force_add_civic = civic_circulation_business
@@ -116,8 +146,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_pharmaceutical_enterprises }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = pharmaceutical_enterprises
 		force_add_civic = civic_pharmaceutical_enterprises
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -125,8 +163,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_warehousing_logistics_groups }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = warehousing_logistics_groups
 		force_add_civic = civic_warehousing_logistics_groups
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -134,8 +180,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_investment_laboratories }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = investment_laboratories
 		force_add_civic = civic_investment_laboratories
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -143,8 +197,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_security_contractors }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = security_contractors
 		force_add_civic = civic_security_contractors
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -152,8 +214,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_industry_manufacturers }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = industry_manufacturers
 		force_add_civic = civic_industry_manufacturers
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -161,8 +231,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_circulation_business }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = circulation_business
 		force_add_civic = civic_circulation_business
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 }
 
@@ -190,6 +268,11 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_messenger_network }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
+		}
 		custom_tooltip = messenger_network
 		force_add_civic = civic_messenger_network
 		hidden_effect = {
@@ -202,6 +285,11 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_security_services }
 			NOT = { has_civic = civic_criminal_heritage }
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
 		}
 		custom_tooltip = security_services
 		force_add_civic = civic_security_services
@@ -219,6 +307,11 @@ country_event = {
 				has_ethic = ethic_fanatic_spiritualist
 			}
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
+			}
+		}
 		custom_tooltip = holy_notarial_hall
 		force_add_civic = civic_holy_notarial_hall
 		hidden_effect = {
@@ -234,6 +327,11 @@ country_event = {
 			OR = {
 				has_ethic = ethic_militarist
 				has_ethic = ethic_fanatic_militarist
+			}
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
 			}
 		}
 		custom_tooltip = chivalry
@@ -261,6 +359,11 @@ country_event = {
 			NOR = {
 				has_ethic = ethic_egalitarian
 				has_ethic = ethic_fanatic_egalitarian
+			}
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier1
 			}
 		}
 		custom_tooltip = heavy_taxation
@@ -293,8 +396,16 @@ country_event = {
 		trigger = {
 			NOT = { has_civic = civic_messenger_network }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = messenger_network
 		force_add_civic = civic_messenger_network
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -303,8 +414,16 @@ country_event = {
 			NOT = { has_civic = civic_security_services }
 			NOT = { has_civic = civic_criminal_heritage }
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = security_services
 		force_add_civic = civic_security_services
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -316,8 +435,16 @@ country_event = {
 				has_ethic = ethic_fanatic_spiritualist
 			}
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = holy_notarial_hall
 		force_add_civic = civic_holy_notarial_hall
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -330,8 +457,16 @@ country_event = {
 				has_ethic = ethic_fanatic_militarist
 			}
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = chivalry
 		force_add_civic = civic_chivalry
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 
 	option = {
@@ -343,8 +478,16 @@ country_event = {
 				has_ethic = ethic_fanatic_egalitarian
 			}
 		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = ark_civic_modifier2
+			}
+		}
 		custom_tooltip = heavy_taxation
 		force_add_civic = civic_heavy_taxation
+		hidden_effect = {
+			remove_modifier = ark_civic_modifier1
+		}
 	}
 }
 
