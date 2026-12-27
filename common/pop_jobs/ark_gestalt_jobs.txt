@@ -43,149 +43,149 @@
 # }
 
 # D32钢冶炼子个体
-d32steels_smelting_drone = {
-	category = complex_drone
-	swappable_data = {
-		default = {
-			condition_string = DRONE_JOB_TRIGGER
-			building_icon = building_d32steels_smelter
-		}
-	}
-	possible_pre_triggers = {
-		has_owner = yes
-		is_enslaved = no
-		is_being_purged = no
-		is_being_assimilated = no
-		is_sapient = yes
-	}
-
-	possible_precalc = can_fill_drone_job
-
-	possible = { can_think = yes }
-
-	resources = {
-		category = planet_d32steels_smelting
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = no
-				}
-			}
-			d32_steels = 2
-		}
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = yes
-				}
-			}
-			d32_steels = 2.5
-		}
-		upkeep = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = no
-				}
-			}
-			minerals = 10
-		}
-		upkeep = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = yes
-				}
-			}
-			food = 15
-		}
-	}
-
-	weight = {
-		weight = @complex_drone_job_weight
-		mult = value:job_weights_modifier|JOB|translucer_drone|RESOURCE|rare_crystals|
-		modifier = {
-			factor = 0.9
-			exists = owner
-			years_passed < 1
-			owner = { has_valid_civic = civic_machine_assimilator }
-			has_trait = trait_cybernetic
-		}
-	}
-}
+#d32steels_smelting_drone = {
+#	category = complex_drone
+#	swappable_data = {
+#		default = {
+#			condition_string = DRONE_JOB_TRIGGER
+#			building_icon = building_d32steels_smelter
+#		}
+#	}
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible_precalc = can_fill_drone_job
+#
+#	possible = { can_think = yes }
+#
+#	resources = {
+#		category = planet_d32steels_smelting
+#		produces = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = no
+#				}
+#			}
+#			d32_steels = 2
+#		}
+#		produces = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = yes
+#				}
+#			}
+#			d32_steels = 2.5
+#		}
+#		upkeep = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = no
+#				}
+#			}
+#			minerals = 10
+#		}
+#		upkeep = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = yes
+#				}
+#			}
+#			food = 15
+#		}
+#	}
+#
+#	weight = {
+#		weight = @complex_drone_job_weight
+#		mult = value:job_weights_modifier|JOB|translucer_drone|RESOURCE|rare_crystals|
+#		modifier = {
+#			factor = 0.9
+#			exists = owner
+#			years_passed < 1
+#			owner = { has_valid_civic = civic_machine_assimilator }
+#			has_trait = trait_cybernetic
+#		}
+#	}
+#}
 
 # 纳米片制造子个体
-nanosheets_manufacture_drone = {
-	category = complex_drone
-	swappable_data = {
-		default = {
-			condition_string = DRONE_JOB_TRIGGER
-			building_icon = building_nanosheets_production_line
-		}
-	}
-	possible_pre_triggers = {
-		has_owner = yes
-		is_enslaved = no
-		is_being_purged = no
-		is_being_assimilated = no
-		is_sapient = yes
-	}
-
-	possible_precalc = can_fill_drone_job
-
-	possible = { can_think = yes }
-
-	resources = {
-		category = planet_nanosheets_manufacturer
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = no
-				}
-			}
-			multipole_nanosheets = 2
-		}
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = yes
-				}
-			}
-			multipole_nanosheets = 2.5
-		}
-		upkeep = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = no
-				}
-			}
-			minerals = 10
-		}
-		upkeep = {
-			trigger = {
-				exists = owner
-				owner = {
-					is_catalytic_empire = yes
-				}
-			}
-			food = 15
-		}
-	}
-
-	weight = {
-		weight = @complex_drone_job_weight
-		mult = value:job_weights_modifier|JOB|translucer_drone|RESOURCE|rare_crystals|
-		modifier = {
-			factor = 0.9
-			exists = owner
-			years_passed < 1
-			owner = { has_valid_civic = civic_machine_assimilator }
-			has_trait = trait_cybernetic
-		}
-	}
-}
+#nanosheets_manufacture_drone = {
+#	category = complex_drone
+#	swappable_data = {
+#		default = {
+#			condition_string = DRONE_JOB_TRIGGER
+#			building_icon = building_nanosheets_production_line
+#		}
+#	}
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible_precalc = can_fill_drone_job
+#
+#	possible = { can_think = yes }
+#
+#	resources = {
+#		category = planet_nanosheets_manufacturer
+#		produces = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = no
+#				}
+#			}
+#			multipole_nanosheets = 2
+#		}
+#		produces = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = yes
+#				}
+#			}
+#			multipole_nanosheets = 2.5
+#		}
+#		upkeep = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = no
+#				}
+#			}
+#			minerals = 10
+#		}
+#		upkeep = {
+#			trigger = {
+#				exists = owner
+#				owner = {
+#					is_catalytic_empire = yes
+#				}
+#			}
+#			food = 15
+#		}
+#	}
+#
+#	weight = {
+#		weight = @complex_drone_job_weight
+#		mult = value:job_weights_modifier|JOB|translucer_drone|RESOURCE|rare_crystals|
+#		modifier = {
+#			factor = 0.9
+#			exists = owner
+#			years_passed < 1
+#			owner = { has_valid_civic = civic_machine_assimilator }
+#			has_trait = trait_cybernetic
+#		}
+#	}
+#}

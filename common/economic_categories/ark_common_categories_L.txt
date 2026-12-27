@@ -40,14 +40,17 @@ planet_executor = {
 	}
 	modifier_category = pop_group
 }
-#从wsg那边抄来的，记得定期检查是否更新
-#兼容舰R、太虚
+
+
+
+
 ships = {
 	use_for_ai_budget = yes
 	generate_mult_modifiers = {
 		produces
 		upkeep
 		cost
+		logistics
 	}
 	generate_add_modifiers = {
 		produces
@@ -56,14 +59,95 @@ ships = {
 	}
 	ai_use_parent_for_resources_upkeep = {
 		energy
-		rlc_machine_part
-		rlc_electronic_component
-		rlc_fuel
 	}
+
 	parent = country
 	modifier_category = ship
+
 	triggered_cost_modifier = {
-		key = ship_dreadnought_carrier
+		key = starbase_shipyard_build
+		use_parent_icon = yes
+
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = starbase_shipyard_artificial_build
+		use_parent_icon = yes
+
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			is_ship_class = shipclass_military
+			is_space_fauna = no
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = starbase_shipyard_space_fauna_build
+		use_parent_icon = yes
+
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			is_space_fauna = yes
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = starbase_defenses_build
+		use_parent_icon = yes
+
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			is_ship_class = shipclass_military_station
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = gdf_ship
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			has_ship_owner_type = galactic_community
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = ship_nanite_swarmer
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			is_ship_size = nanite_swarmer
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = ship_corvette
 		use_parent_icon = yes
 		modifier_types = {
 			mult
@@ -71,302 +155,45 @@ ships = {
 		}
 
 		trigger = {
-			is_scope_valid = yes #When called from ship designer the design is not valid yet.
-			is_ship_size = dreadnought_carrier
-		}
-	}
-	#太虚
-	triggered_cost_modifier = {
-		key = ship_research_station
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = research_station
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_ev_mining_station
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = ev_mining_station
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_mining_station
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = mining_station
-		}
-	}
-	triggered_produces_modifier = {
-		key = ship_mining_station
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = mining_station
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_transport
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = transport
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_megastructures_homeless_ev
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
+			is_scope_valid = yes
 			OR = {
-				is_ship_size = megastructures_homeless_ship
+				is_ship_size = corvette
+				is_ship_size = offspring_corvette
+				is_ship_size = frigate
 			}
 		}
 	}
+
 	triggered_cost_modifier = {
-		key = ship_homeless_ev
+		key = ship_cultural_envoy_ship
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			OR = {
-				is_ship_size = homeless_ship
-				is_ship_size = homeless_ship_starbase
-				is_ship_size = mini_homeless_ship
-			}
+			is_scope_valid = yes
+			is_ship_size = cultural_envoy_ship
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_private_homeless_ev
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = private_homeless_ship
-			is_ship_size = private_homeless_ship_starbase
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_mothership
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = mothership
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_fathership
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = fathership
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_escort_ev
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = escort_ship
-		}
-	}
-	triggered_produces_modifier = {
-		key = ship_transport
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = transport
-		}
-	}
-	#triggered_produces_modifier = {
-	#	key = ship_homeless_ev
+
+	#triggered_upkeep_modifier = {
+	#	key = ship_corvette
+	#	use_parent_icon = yes
 	#	modifier_types = {
-	#		mult
 	#		add
 	#	}
+	#
 	#	trigger = {
-	#		is_scope_valid = yes #When called from ship designer the design is not valid yet.
+	#		is_scope_valid = yes
 	#		OR = {
-	#			is_ship_size = homeless_ship_starbase
-	#			is_ship_size = homeless_ship
-	#			is_ship_size = mini_homeless_ship
-	#			is_ship_size = megastructures_homeless_ship
+	#			is_ship_size = corvette
+	#			is_ship_size = offspring_corvette
+	#			is_ship_size = frigate
 	#		}
 	#	}
 	#}
-	#
-	#triggered_upkeep_modifier = {
-	#	key = ship_homeless_ev
-	#	modifier_types = {
-	#		mult
-	#		add
-	#	}
-	#	trigger = {
-	#		is_scope_valid = yes #When called from ship designer the design is not valid yet.
-	#		OR = {
-	#			is_ship_size = homeless_ship_starbase
-	#			is_ship_size = homeless_ship
-	#			is_ship_size = mini_homeless_ship
-	#			is_ship_size = megastructures_homeless_ship
-	#		}
-	#	}
-	#}
-	#
-	#triggered_produces_modifier = {
-	#	key = ship_private_homeless_ev
-	#	modifier_types = {
-	#		mult
-	#		add
-	#	}
-	#	trigger = {
-	#		is_scope_valid = yes #When called from ship designer the design is not valid yet.
-	#		is_ship_size = private_homeless_ship
-	#		is_ship_size = private_homeless_ship_starbase
-	#	}
-	#}
-	#
-	#triggered_upkeep_modifier = {
-	#	key = ship_private_homeless_ev
-	#
-	#	modifier_types = {
-	#		mult
-	#		add
-	#	}
-	#	trigger = {
-	#		is_scope_valid = yes #When called from ship designer the design is not valid yet.
-	#		is_ship_size = private_homeless_ship
-	#		is_ship_size = private_homeless_ship_starbase
-	#	}
-	#}
-	#---太虚结束---#
-	triggered_cost_modifier = {
-		key = starbase_shipyard_build
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_colonizer
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_class = shipclass_colonizer
-		}
-	}
-	triggered_upkeep_modifier = {
-		key = ship_colonizer
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = colonizer
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_corvette
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = corvette
-		}
-	}
-	triggered_upkeep_modifier = {
-		key = ship_corvette
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = corvette
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_frigate
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = frigate
-		}
-	}
-	triggered_upkeep_modifier = {
-		key = ship_frigate
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = frigate
-		}
-	}
+
 	triggered_cost_modifier = {
 		key = ship_destroyer
 		use_parent_icon = yes
@@ -374,23 +201,32 @@ ships = {
 			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = destroyer
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = destroyer
+				is_ship_size = offspring_destroyer
+			}
 		}
 	}
-	triggered_upkeep_modifier = {
-		key = ship_destroyer
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = destroyer
-		}
-	}
+
+	#triggered_upkeep_modifier = {
+	#	key = ship_destroyer
+	#	use_parent_icon = yes
+	#	modifier_types = {
+	#		add
+	#	}
+	#
+	#	trigger = {
+	#		is_scope_valid = yes
+	#		OR = {
+	#			is_ship_size = destroyer
+	#			is_ship_size = offspring_destroyer
+	#		}
+	#	}
+	#}
+
 	triggered_cost_modifier = {
 		key = ship_cruiser
 		use_parent_icon = yes
@@ -398,23 +234,32 @@ ships = {
 			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = cruiser
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = cruiser
+				is_ship_size = offspring_cruiser
+			}
 		}
 	}
-	triggered_upkeep_modifier = {
-		key = ship_cruiser
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = cruiser
-		}
-	}
+
+	#triggered_upkeep_modifier = {
+	#	key = ship_cruiser
+	#	use_parent_icon = yes
+	#	modifier_types = {
+	#		add
+	#	}
+	#
+	#	trigger = {
+	#		is_scope_valid = yes
+	#		OR = {
+	#			is_ship_size = cruiser
+	#			is_ship_size = offspring_cruiser
+	#		}
+	#	}
+	#}
+
 	triggered_cost_modifier = {
 		key = ship_battleship
 		use_parent_icon = yes
@@ -422,431 +267,308 @@ ships = {
 			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = battleship
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = battleship
+				is_ship_size = offspring_battleship
+			}
 		}
 	}
-	triggered_upkeep_modifier = {
-		key = ship_battleship
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = battleship
-		}
-	}
+
+	#triggered_upkeep_modifier = {
+	#	key = ship_battleship
+	#	use_parent_icon = yes
+	#	modifier_types = {
+	#		add
+	#	}
+	#
+	#	trigger = {
+	#		is_scope_valid = yes
+	#		OR = {
+	#			is_ship_size = battleship
+	#			is_ship_size = offspring_battleship
+	#		}
+	#	}
+	#}
+
 	triggered_cost_modifier = {
 		key = ship_titan
 		use_parent_icon = yes
 		modifier_types = {
-			mult
 			add
+			mult
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
+			is_scope_valid = yes
 			is_ship_size = titan
 		}
 	}
-	triggered_upkeep_modifier = {
-		key = ship_titan
+
+	triggered_cost_modifier = {
+		key = ship_mauler
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = titan
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = mauler_stage_1
+				is_ship_size = mauler_stage_2
+				is_ship_size = mauler_stage_3
+				is_ship_size = offspring_mauler_stage_1
+				is_ship_size = offspring_mauler_stage_2
+				is_ship_size = offspring_mauler_stage_3
+			}
 		}
 	}
+
+	triggered_cost_modifier = {
+		key = ship_stinger
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = stinger_stage_1
+				is_ship_size = stinger_stage_2
+				is_ship_size = stinger_stage_3
+				is_ship_size = offspring_stinger_stage_1
+				is_ship_size = offspring_stinger_stage_2
+				is_ship_size = offspring_stinger_stage_3
+			}
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = ship_weaver
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = weaver_stage_1
+				is_ship_size = weaver_stage_2
+				is_ship_size = weaver_stage_3
+				is_ship_size = offspring_stinger_stage_1
+				is_ship_size = offspring_stinger_stage_2
+				is_ship_size = offspring_stinger_stage_3
+			}
+		}
+	}
+
+	triggered_cost_modifier = {
+		key = ship_harbinger
+		use_parent_icon = yes
+		modifier_types = {
+			mult
+		}
+
+		trigger = {
+			is_scope_valid = yes
+			OR = {
+				is_ship_size = harbinger_stage_1
+				is_ship_size = harbinger_stage_2
+				is_ship_size = harbinger_stage_3
+				is_ship_size = offspring_harbinger_stage_1
+				is_ship_size = offspring_harbinger_stage_2
+				is_ship_size = offspring_harbinger_stage_3
+			}
+		}
+	}
+
 	triggered_cost_modifier = {
 		key = ship_military_station_small
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
+			is_scope_valid = yes
 			is_ship_size = military_station_small
 		}
 	}
+
 	triggered_upkeep_modifier = {
 		key = ship_military_station_small
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
+			is_scope_valid = yes
 			is_ship_size = military_station_small
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_science
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_class = shipclass_science_ship
-		}
-	}
+
 	triggered_upkeep_modifier = {
-		key = ship_science
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = science
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_constructor
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_class = shipclass_constructor
-		}
-	}
-	triggered_upkeep_modifier = {
-		key = ship_constructor
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = constructor
-		}
-	}
-	triggered_cost_modifier = {
-		key = starbase_outpost
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = starbase_outpost
-		}
-	}
-	triggered_upkeep_modifier = {
-		key = starbase_outpost
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = starbase_outpost
-		}
-	}
-	#NSC
-	triggered_cost_modifier = {
-		key = ship_StrikeCruiser
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = StrikeCruiser
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_Battlecruiser
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = Battlecruiser
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_Carrier
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = Carrier
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_Dreadnought
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = Dreadnought
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_Flagship
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = Flagship
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_supportship
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = supportship
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_military_station_medium
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = military_station_medium
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_military_station_large
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = military_station_large
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_xl_cannon
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = xl_cannon
-		}
-	}
-	triggered_cost_modifier = {
 		key = ship_ion_cannon
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
+			is_scope_valid = yes
 			is_ship_size = ion_cannon
 		}
 	}
-	#RS
+
 	triggered_cost_modifier = {
-		key = ship_rs_battlecruiser
+		key = ship_military
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_battlecruiser
+			is_scope_valid = yes
+			OR = {
+				is_ship_class = shipclass_military
+				is_ship_class = shipclass_military_special
+			}
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_ea_cruiser
+
+	triggered_upkeep_modifier = {
+		key = ship_military
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_ea_cruiser
+			is_scope_valid = yes
+			OR = {
+				is_ship_class = shipclass_military
+				is_ship_class = shipclass_military_special
+			}
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_support_cruiser
+
+	triggered_upkeep_modifier = {
+		key = ship_science
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_support_cruiser
+			is_scope_valid = yes
+			is_ship_class = shipclass_science_ship
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_dreadnought
+
+	triggered_upkeep_modifier = {
+		key = ship_cultural_envoy
 		use_parent_icon = yes
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_dreadnought
+			is_scope_valid = yes
+			is_ship_class = shipclass_cultural_envoy
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_a
+
+	triggered_upkeep_modifier = {
+		key = ship_military_artificial
 		use_parent_icon = yes
+
 		modifier_types = {
 			mult
-			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_a
+			is_scope_valid = yes
+			OR = {
+				is_ship_class = shipclass_military
+				is_ship_class = shipclass_military_special
+			}
+			is_space_fauna = no
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_b
+
+	triggered_produces_modifier = {
+		key = ship_tiyanki
 		use_parent_icon = yes
+
 		modifier_types = {
-			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_b
+			is_scope_valid = yes
+			is_ship_category = tiyanki
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_c
+
+	triggered_produces_modifier = {
+		key = ship_amoeba
 		use_parent_icon = yes
+
 		modifier_types = {
-			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_c
+			is_scope_valid = yes
+			is_ship_category = space_amoeba
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_d
+
+	triggered_produces_modifier = {
+		key = ship_crystalline_entity
 		use_parent_icon = yes
+
 		modifier_types = {
-			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_d
+			is_scope_valid = yes
+			is_ship_category = crystalline_entity
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_e
+
+	triggered_produces_modifier = {
+		key = ship_voidworm
 		use_parent_icon = yes
+
 		modifier_types = {
-			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_e
+			is_scope_valid = yes
+			is_ship_category = voidworm
 		}
 	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_f
+
+	triggered_produces_modifier = {
+		key = ship_cutholoid
 		use_parent_icon = yes
+
 		modifier_types = {
-			mult
 			add
 		}
+
 		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_f
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_g
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_g
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_rs_heavy_dreadnought_type_h
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = rs_heavy_dreadnought_type_h
-		}
-	}
-	#POTE
-	triggered_cost_modifier = {
-		key = ship_z_pote_military_station_medium
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = z_pote_military_station_medium
-		}
-	}
-	triggered_cost_modifier = {
-		key = ship_z_pote_military_station_large
-		use_parent_icon = yes
-		modifier_types = {
-			mult
-			add
-		}
-		trigger = {
-			is_scope_valid = yes			#When called from ship designer the design is not valid yet.
-			is_ship_size = z_pote_military_station_large
+			is_scope_valid = yes
+			is_ship_category = cutholoid
 		}
 	}
 }

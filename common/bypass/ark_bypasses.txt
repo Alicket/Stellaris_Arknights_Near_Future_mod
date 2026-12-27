@@ -7,7 +7,7 @@ ark_ground_star_gate = {
 	winddown_time = 3
 	extends_sensors = yes
 	ftl_multiplier = 0			# 0 means instant
-	icon_frame = 17
+	icon_frame = 59
 	remember_instances = no	# whether countries remember meeting a specific instance of that type, or if they just remember seeing the type in general
 	galactic_map_tooltip_header = ark_ground_star_gate
 	galactic_map_tooltip_desc = ark_ground_star_gate_desc
@@ -16,11 +16,10 @@ ark_ground_star_gate = {
 	ftl_ship_effect = "gateway_ftl_ship_effect_entity"
 	ftl_bypass_effect = "gateway_ftl_bypass_effect_entity"
 	can_bypass_be_locked = yes
-
 	country_can_use = {
 		OR = {
-			any_owned_colony = { has_carrier_flag = planet_talos }
-			any_controlled_colony = { has_carrier_flag = planet_talos }
+			NOT = { is_hostile_to = event_target:ark_country }
+			is_same_value = event_target:ark_country
 		}
 	}
 	respect_closed_borders = yes

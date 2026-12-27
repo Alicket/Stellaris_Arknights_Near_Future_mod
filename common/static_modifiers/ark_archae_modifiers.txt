@@ -20,8 +20,6 @@ cm_ark_kerrolli_battle_tech = {
 arkocean_mould_modifier_1_1a = {
 	ship_corvette_food_cost_add = 50
 	ship_corvette_alloys_cost_mult = -0.2
-	ship_frigate_food_cost_add = 50
-	ship_frigate_alloys_cost_mult = -0.2
 	shipsize_corvette_hull_mult = 0.25
 	shipsize_frigate_hull_mult = 0.25
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1a.dds"
@@ -34,7 +32,7 @@ arkocean_mould_modifier_1_1a_alt = {
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1a.dds"
 }
 arkocean_mould_modifier_1_1b = {
-	ship_destroyer_food_cost_add = 90
+	ship_destroyer_food_cost_add = 160
 	ship_destroyer_alloys_cost_mult = -0.2
 	shipsize_destroyer_hull_mult = 0.20
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1b.dds"
@@ -47,7 +45,7 @@ arkocean_mould_modifier_1_1b_alt = {
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1b.dds"
 }
 arkocean_mould_modifier_1_1c = {
-	ship_cruiser_food_cost_add = 210
+	ship_cruiser_food_cost_add = 360
 	ship_cruiser_alloys_cost_mult = -0.2
 	shipsize_cruiser_hull_mult = 0.15
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1c.dds"
@@ -60,7 +58,7 @@ arkocean_mould_modifier_1_1c_alt = {
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1c.dds"
 }
 arkocean_mould_modifier_1_1d = {
-	ship_battleship_food_cost_add = 460
+	ship_battleship_food_cost_add = 800
 	ship_battleship_alloys_cost_mult = -0.2
 	shipsize_battleship_hull_mult = 0.10
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1d.dds"
@@ -73,7 +71,7 @@ arkocean_mould_modifier_1_1d_alt = {
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1d.dds"
 }
 arkocean_mould_modifier_1_1e = {
-	ship_titan_food_cost_add = 1080
+	ship_titan_food_cost_add = 2400
 	ship_titan_alloys_cost_mult = -0.2
 	shipsize_titan_hull_mult = 0.05
 	icon = "gfx/interface/icons/modifiers/ark_mould_modifier_1_1e.dds"

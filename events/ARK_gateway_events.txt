@@ -637,14 +637,6 @@ country_event = {
             }
         }
     }
-    #慢慢飞的选项，但貌似做不到，auto move的目标必须是星球。
-    #option = {
-    #    name = ark_gateway.32.b
-    #    custom_tooltip = ark_gateway.32.b.tooltip
-    #    hidden_effect = {
-    #        country_event = { id = ark_gateway.322 }
-    #    }
-    #}
 }
 #加装超空间引擎后
 ship_event = {
@@ -668,98 +660,7 @@ ship_event = {
         custom_tooltip = ark_gateway.321.tooltip
     }
 }
-#慢慢飞
-#country_event = {
-#    id = ark_gateway.322
-#    title = ark_gateway.322.title
-#    desc =  ark_gateway.322.desc
-#    picture = GFX_evt_ship_in_orbit
-#    show_sound = relic_activation_intact_zro_soulstone
-#    location = event_target:ark_gateway_archaeology_location
-#    is_triggered_only = yes
-#    immediate = {}
-#    option = {
-#        name = ark_gateway.322.a
-#        custom_tooltip = ark_gateway.322.a.tooltip
-#        hidden_effect = {
-#            set_country_flag = ark_gateway_arrive_no_hyperlane
-#            event_target:ark_country = {
-#                country_event = {
-#                    id = ark_gateway.1
-#                }
-#                establish_communications_no_message = root.owner
-#            }
-#        }
-#    }
-#}
-#加速
-#fleet_event = {
-#    id = ark_gateway.3231
-#    hide_window = yes
-#    is_triggered_only = yes
-#    trigger = {
-#        exists = fleet
-#        check_variable = {
-#            which = var_ark_gateway_voyage_ship_accelerate_timer
-#            value <= 20
-#        }
-#    }
-#    immediate = {
-#        change_variable = {
-#            which = var_ark_gateway_voyage_ship_accelerate_timer
-#            value = 1
-#        }
-#        remove_modifier = ark_gateway_voyage_ship_accelerate_modifier
-#        add_modifier = {
-#            modifier = ark_gateway_voyage_ship_accelerate_modifier
-#            mult = var_ark_gateway_voyage_ship_accelerate_timer
-#        }
-#        fleet_event = {
-#            id = ark_gateway.3231
-#            days = 2
-#        }
-#        if = {
-#            limit = {
-#                check_variable = {
-#                    which = var_ark_gateway_voyage_ship_accelerate_timer
-#                    value = 10
-#                }
-#            }
-#            event_target:ark_country = {
-#                country_event = { id = ark_gateway.3232 }
-#            }
-#        }
-#    }
-#}
-#country_event = {
-#    id = ark_gateway.3232
-#    title = ark_gateway.3232.title
-#    desc =  ark_gateway.3232.desc
-#    picture = GFX_evt_ship_in_orbit
-#    show_sound = relic_activation_intact_zro_soulstone
-#    location = event_target:ark_gateway_archaeology_location
-#    is_triggered_only = yes
-#    immediate = {}
-#    option = {
-#        name = ark_gateway.3232.a
-#        custom_tooltip = ark_gateway.3232.a.tooltip
-#    }
-#}
-#应该hide wimdow然后给ark_country刷一个country event
-#fleet_event = {
-#    id = ark_gateway.3233
-#    title = ark_gateway.3232.title
-#    desc =  ark_gateway.3232.desc
-#    picture = GFX_evt_ship_in_orbit
-#    show_sound = relic_activation_intact_zro_soulstone
-#    location = event_target:ark_gateway_archaeology_location
-#    is_triggered_only = yes
-#    immediate = {}
-#    option = {
-#        name = ark_gateway.3232.a
-#        custom_tooltip = ark_gateway.3232.a.tooltip
-#    }
-#}
+
 
 
 

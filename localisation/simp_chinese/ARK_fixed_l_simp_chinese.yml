@@ -239,6 +239,7 @@ decision_ark_arclight_well4b:0 "$decision_ark_arclight_well4a$"
 decision_ark_arclight_well4b_desc:0 "以现有的十四号井基础上在赤道均匀分布再建造三座能量井。\n\n§R警告：新建筑将会以§Y300§!£energy£§Y能量币§!的基础维护费长久运行下去！§!"
 
 ## 资源 ##
+ ORIGINIUM_RESOURCES:0 "源石造物"
 originiums:0 "源石"
 originiums_desc:0 "伴随天灾而生的神秘矿物,蕴含着巨大的能量,也催生出感染者的存在."
 originiums_deficit:0 "源石短缺"
@@ -399,8 +400,26 @@ MESSAGE_ARK_TRAIT_UPGRADE_DOCTOR_DESC:0 "[ark_ruler_doctor.GetName]命定特质�
  mod_ark_ground_star_gate_ship_windup_mult: "舰船通过地面星门充能时间"
  mod_ark_ground_star_gate_megastructure_bypass_windup_mult: "$mod_ark_ground_star_gate_empire_windup_mult$"
  ark_ground_star_gate_desc:0 "该星系中包含一个地面星门"
-
-
+ 
+ ## 修正 ##
+ mod_slave_market_cost_mult:0 "奴隶市场花费"
+ mod_ark_originiums_produce:0 "$produced_per_pop_group_unit$£originiums£"
+ mod_ark_d32steel_produce:0 "$produced_per_pop_group_unit$£d32_steels£"
+ mod_ark_multipole_nanosheets_produce:0 "$produced_per_pop_group_unit$£multipole_nanosheets£"
+ 
+ building_originiums_power_plant_effect_desc1:0 "[GetTechnicianSwapPluralWithIcon]$energy_produced_per_pop_group_unit$"
+ building_originiums_power_plant_effect_desc2:0 "$building_originiums_power_plant_effect_desc1$"
+ mod_planet_jobs_originiums_produces_mult: "£job£岗位产出的£originiums£$originiums$"
+ mod_planet_jobs_originiums_produces_add: "每$pop_group_unit$£job£岗位产出的£originiums£$originiums$"
+ mod_planet_miners_originiums_produces_mult: "[GetMinerSwapPluralWithIcon]$mod_ark_originiums_produce$"
+ mod_planet_miners_originiums_produces_add: "[GetMinerSwapPluralWithIcon]$mod_ark_originiums_produce$"
+ mod_planet_farmers_originiums_produces_add:0 "[GetFarmerSwapPluralWithIcon]$mod_ark_originiums_produce$"
+ mod_planet_artisans_originiums_produces_add:0 "[GetFactorySwapPluralWithIcon]$mod_ark_originiums_produce$"
+ mod_planet_metallurgists_originiums_produces_add:0 "[GetFoundrySwapPluralWithIcon]$mod_ark_originiums_produce$"
+ mod_planet_jobs_d32_steels_produces_mult:0 "£job£岗位产出的£d32_steels£$d32_steels$"
+ mod_planet_jobs_d32_steels_produces_add:0 "每$pop_group_unit$£job£岗位产出的£d32_steels£$d32_steels$"
+ mod_planet_jobs_multipole_nanosheets_produces_mult:0 "£job£岗位产出的£multipole_nanosheets£$multipole_nanosheets$"
+ mod_planet_jobs_multipole_nanosheets_produces_add:0 "每$pop_group_unit$£job£岗位产出的£multipole_nanosheets£$multipole_nanosheets$"
 
 
 

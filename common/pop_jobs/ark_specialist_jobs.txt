@@ -114,7 +114,7 @@ executor = {
 
 	planet_modifier = {
 		planet_stability_add = 2
-		planet_crime_add = -15
+		planet_crime_add = -25
 		planet_jobs_produces_mult = 0.05
 	}
 

@@ -80,6 +80,7 @@ soundeffect = {
 	max_audible = 2
 	max_audible_behaviour = fail
 	volume_random_offset = { -0.05 0.05 }
+	looping_volume_random_offset = yes
 	is3d = yes
 
 }

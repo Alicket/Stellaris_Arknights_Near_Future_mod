@@ -13,6 +13,7 @@ arknights_portrait_set = {
 
 	# These should not be used for randomly generated species
 	non_randomized_portraits = {
+		"arknights_npc"
 		"arknights_s12LEADER_NPCpop"
 	}
 }
@@ -31,5 +32,6 @@ arknights_ocean_portrait_set = {
 
 	# These should not be used for randomly generated species
 	non_randomized_portraits = {
+		"ark_ocean_anim_portraits"
 	}
 }

@@ -116,6 +116,8 @@ councilor_security_contractors = {
 	civic = civic_security_contractors
 	modifier = {
 		planet_crime_mult = -0.03
+		damage_vs_rival_mult = 0.02
+		spy_network_daily_value_mult = 0.05
 	}
 }
 

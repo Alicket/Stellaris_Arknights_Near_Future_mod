@@ -16,7 +16,6 @@ portraits = {
 	#男
 	ARK_M_Insider							= {textureFile = "gfx/models/portraits/Custom/ARK_Insider.dds"}
 	ARK_M_Executor_G						= {textureFile = "gfx/models/portraits/Custom/ARK_Executor_G.dds"}
-	ARK_M_Bryophyta						= {textureFile = "gfx/models/portraits/Custom/ARK_Bryophyta.dds"}
 	ARK_M_Executor							= {textureFile = "gfx/models/portraits/Custom/ARK_Executor.dds"}
 	ARK_M_12F								= {textureFile = "gfx/models/portraits/Custom/ARK_12F.dds"}
 	ARK_M_Flamebringer						= {textureFile = "gfx/models/portraits/Custom/ARK_Flamebringer.dds"}
@@ -332,7 +331,6 @@ portraits = {
 	ARK_F_Dagda							= {textureFile = "gfx/models/portraits/Custom/ARK_Dagda.dds"}
 	ARK_F_WindChimes						= {textureFile = "gfx/models/portraits/Custom/ARK_WindChimes.dds"}
 	ARK_F_Morgan							= {textureFile = "gfx/models/portraits/Custom/ARK_Morgan.dds"}
-	ARK_F_Kroos							= {textureFile = "gfx/models/portraits/Custom/ARK_Kroos.dds"}
 	ARK_F_Erato							= {textureFile = "gfx/models/portraits/Custom/ARK_Erato.dds"}
 	ARK_F_Lunacub							= {textureFile = "gfx/models/portraits/Custom/ARK_Lunacub.dds"}
 	ARK_F_Jieyun							= {textureFile = "gfx/models/portraits/Custom/ARK_Jieyun.dds"}

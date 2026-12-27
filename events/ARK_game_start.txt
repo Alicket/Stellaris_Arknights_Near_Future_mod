@@ -68,6 +68,8 @@ country_event = { #选择苦难摇篮起源
 				type = ark_ground_star_gate
 				planet = event_target:ark_planet_terra
 			}
+			## 路网 ##
+			#暂时搁置
 			#random_system = {
 			#	limit = {
 			#		distance = {
